@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteBid - Cara Kerja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animasi halus saat FAQ dibuka/ditutup */
+        .faq-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .faq-content.open {
+            max-height: 200px; /* Cukup besar untuk menampung teks */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-[#11131f] text-white font-sans min-h-screen flex flex-col">
+
+    <nav class="flex justify-between items-center py-5 px-10 border-b border-slate-800 bg-[#16192b]">
+        <div class="text-2xl font-bold tracking-tight">
+            Byte<span class="text-rose-500">Bid</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+            <a href="/" class="hover:text-white transition">Beranda</a>
+            <a href="/lelang" class="hover:text-white transition">Lelang</a>
+            <a href="/cara-kerja" class="text-white">Cara Kerja</a>
+            <a href="#" class="hover:text-white transition">Tentang</a>
+        </div>
+        <div class="flex space-x-4 text-sm font-medium">
+            <a href="/login" class="px-5 py-2 border border-slate-600 rounded-lg hover:bg-slate-800 transition">Masuk</a>
+            <a href="/register" class="px-5 py-2 bg-rose-500 rounded-lg hover:bg-rose-600 transition">Daftar</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center px-6 py-12 w-full max-w-4xl mx-auto">
+        
+        <div class="text-center mb-16">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500 text-xs font-semibold tracking-wider mb-6">
+                Panduan Pengguna
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Cara Kerja Byte<span class="text-rose-500">Bid</span></h1>
+            <p class="text-slate-400 max-w-lg mx-auto">Ikuti tiga langkah sederhana untuk mulai menawar dan memenangkan barang lelang impianmu.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-16 relative">
+            <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-800 -z-10"></div>
+            
+            <div class="bg-[#1a1d2e] border border-slate-800 p-8 rounded-2xl text-center relative z-10">
+                <div class="flex justify-center mb-4 text-rose-500 text-sm font-bold tracking-widest uppercase">
+                    <span class="mr-2">01</span> / Daftar
+                </div>
+                <h3 class="text-xl font-bold mb-3">Buat Akun</h3>
+                <p class="text-sm text-slate-400">Daftar gratis dalam 30 detik. Verifikasi email dan kamu siap untuk mulai mengikuti lelang.</p>
+            </div>
+            
+            <div class="bg-[#1a1d2e] border border-slate-800 p-8 rounded-2xl text-center relative z-10">
+                <div class="flex justify-center mb-4 text-teal-500 text-sm font-bold tracking-widest uppercase">
+                    <span class="mr-2">02</span> / Pilih
+                </div>
+                <h3 class="text-xl font-bold mb-3">Pilih Barang</h3>
+                <p class="text-sm text-slate-400">Jelajahi ratusan barang yang dilelang. Filter berdasarkan kategori, harga, atau waktu berakhir.</p>
+            </div>
+            
+            <div class="bg-[#1a1d2e] border border-slate-800 p-8 rounded-2xl text-center relative z-10">
+                <div class="flex justify-center mb-4 text-amber-500 text-sm font-bold tracking-widest uppercase">
+                    <span class="mr-2">03</span> / Menang
+                </div>
+                <h3 class="text-xl font-bold mb-3">Ajukan & Menang</h3>
+                <p class="text-sm text-slate-400">Ajukan penawaranmu. Jika penawaranmu tertinggi saat timer habis, kamu menang dan barang dikirim.</p>
+            </div>
+        </div>
+
+        <div class="w-full bg-[#1a1d2e] border border-slate-800 p-8 rounded-2xl mb-20">
+            <h3 class="text-lg font-bold mb-8">Timeline Lelang</h3>
+            <div class="flex justify-between items-center relative px-4">
+                <div class="absolute left-10 right-10 top-4 h-0.5 bg-slate-700 -z-10"></div>
+                
+                <div class="text-center">
+                    <div class="w-8 h-8 rounded-full bg-[#2d2736] border-2 border-rose-500 text-rose-500 flex items-center justify-center text-xs font-bold mx-auto mb-2 z-10">T-0</div>
+                    <p class="text-xs text-slate-400">Lelang<br>dibuka</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-8 h-8 rounded-full bg-[#2d2736] border-2 border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold mx-auto mb-2 z-10">T+1</div>
+                    <p class="text-xs text-slate-400">Penawaran<br>masuk</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-8 h-8 rounded-full bg-[#2d2736] border-2 border-amber-500 text-amber-500 flex items-center justify-center text-xs font-bold mx-auto mb-2 z-10">T+n</div>
+                    <p class="text-xs text-slate-400">Harga<br>Naik</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-8 h-8 rounded-full bg-[#2d2736] border-2 border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold mx-auto mb-2 z-10">T-5m</div>
+                    <p class="text-xs text-slate-400">Notifikasi<br>Dikirim</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-8 h-8 rounded-full bg-teal-500 border-2 border-teal-500 text-white flex items-center justify-center text-xs font-bold mx-auto mb-2 z-10">END</div>
+                    <p class="text-xs text-slate-400">Pemenang<br>ditentukan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full">
+            <h2 class="text-2xl font-bold mb-6">Pertanyaan <span class="text-rose-500">Umum</span></h2>
+            
+            <div class="space-y-3" id="faq-container">
+                </div>
+        </div>
+
+        <div class="w-full bg-[#241a22] border border-slate-800 p-10 rounded-2xl mt-16 text-center">
+            <h2 class="text-2xl font-bold mb-3">Siap mulai lelang?</h2>
+            <p class="text-sm text-slate-400 mb-8">Bergabung sekarang dan temukan barang terbaik dengan harga terbaik.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="/register" class="px-8 py-3 bg-transparent border border-slate-600 hover:border-slate-400 rounded-lg transition font-medium text-sm">Daftar Sekarang</a>
+                <a href="#" class="px-8 py-3 bg-transparent border border-slate-600 hover:border-slate-400 rounded-lg transition font-medium text-sm">Pelajari Tentang kami</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const faqs = [
+            { t: "Apakah penawaran bisa dibatalkan?", j: "Penawaran yang sudah diajukan bersifat final dan tidak bisa dibatalkan. Pastikan kamu sudah yakin sebelum mengkonfirmasi penawaran." },
+            { t: "Bagaimana jika ada dua penawar dengan harga sama?", j: "Penawar yang terlebih dahulu mengajukan harga tersebut yang dinyatakan sebagai pemenang. Sistem mencatat timestamp setiap penawaran secara real-time." },
+            { t: "Bagaimana proses pengiriman barang?", j: "Setelah memenangkan lelang, penjual akan menghubungimu dalam 24 jam untuk mengatur pengiriman. ByteBid menggunakan layanan ekspedisi terpercaya." },
+            { t: "Apakah ada biaya tambahan?", j: "Pendaftaran dan melihat lelang gratis. ByteBid mengambil komisi 2% dari nilai transaksi yang berhasil sebagai biaya layanan platform." },
+            { t: "Berapa kenaikan minimum penawaran?", j: "Setiap penawaran baru harus minimal Rp 100.000 lebih tinggi dari penawaran tertinggi yang sedang berlaku." },
+            { t: "Apa yang terjadi jika saya tidak melanjutkan setelah menang?", j: "Sistem akan mencatat riwayat kemenangan kamu. Penyelesaian transaksi adalah tanggung jawab pemenang dan penjual secara langsung." },
+            { t: "Apakah saya harus bayar untuk mulai menawar?", j: "Tidak. Mendaftar dan menawar di ByteBid sepenuhnya gratis. Proses pembayaran hanya dilakukan di luar sistem setelah pemenang ditentukan." },
+            { t: "Bisakah saya membatalkan penawaran yang sudah masuk?", j: "Tidak. Penawaran yang sudah diajukan bersifat final dan tidak dapat dibatalkan setelah dikonfirmasi oleh sistem." }
+        ];
+
+        const container = document.getElementById('faq-container');
+
+        faqs.forEach((faq, index) => {
+            const html = `
+                <div class="bg-[#1a1d2e] border border-slate-800 rounded-xl overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(${index})">
+                        <span class="text-sm font-medium text-slate-200">${faq.t}</span>
+                        <span id="icon-${index}" class="text-slate-500 font-bold bg-[#2d2736] w-6 h-6 rounded flex items-center justify-center transition-colors duration-300">+</span>
+                    </button>
+                    <div id="content-${index}" class="faq-content px-6 bg-[#16192b] text-sm text-slate-400">
+                        ${faq.j}
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+
+        function toggleFaq(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            // Tutup semua FAQ lain
+            document.querySelectorAll('.faq-content').forEach((el, i) => {
+                if (i !== index && el.classList.contains('open')) {
+                    el.classList.remove('open');
+                    document.getElementById(`icon-${i}`).innerText = '+';
+                    document.getElementById(`icon-${i}`).classList.remove('bg-rose-500', 'text-white');
+                }
+            });
+
+            // Toggle yang diklik
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.innerText = '+';
+                icon.classList.remove('bg-rose-500', 'text-white');
+            } else {
+                content.classList.add('open');
+                icon.innerText = '−'; // Pakai minus
+                icon.classList.add('bg-rose-500', 'text-white'); // Ubah warna ikon jadi merah
+            }
+        }
+    </script>
+</body>
+</html>
